@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuga dal Museo Liberty - Escape room</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .escape-page {
+            min-height: 100vh;
+            padding: 1.5rem;
+            background: #f4f7f2;
+        }
+
+        .escape-shell {
+            width: min(950px, 100%);
+            margin: 0 auto;
+        }
+
+        .escape-heading {
+            margin-bottom: 1.2rem;
+            text-align: center;
+        }
+
+        .escape-heading p {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .escape-back {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #2e6b56;
+            font-weight: 700;
+        }
+
+        .escape-panel {
+            margin-bottom: 1rem;
+            padding: clamp(1.2rem, 3vw, 2rem);
+            border-radius: 16px;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .escape-panel h2 {
+            color: #2e6b56;
+            border-bottom: 2px solid #c88a2b;
+        }
+
+        .escape-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.7rem;
+            margin-top: 1rem;
+        }
+
+        .escape-note {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        .escape-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 3.4rem;
+            padding: 0.7rem 1.2rem;
+            border: 0;
+            border-radius: 10px;
+            background: #2e6b56;
+            color: #fff;
+            font: inherit;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .escape-button:hover,
+        .escape-button:focus-visible {
+            background: #1d4939;
+        }
+
+        .escape-button.secondary {
+            background: #505d54;
+        }
+
+        .escape-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
+        .escape-timer {
+            margin: 0;
+            color: #2e6b56;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-variant-numeric: tabular-nums;
+            font-weight: 900;
+            line-height: 1.1;
+            text-align: center;
+        }
+
+        .escape-progress-label {
+            margin-bottom: 0.3rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .escape-progress {
+            display: block;
+            width: 100%;
+            height: 1.4rem;
+            margin: 0.3rem 0 1rem;
+            accent-color: #2e6b56;
+        }
+
+        .escape-lock-list {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.6rem;
+            padding: 0;
+            list-style: none;
+        }
+
+        .escape-lock-step {
+            min-height: 4.2rem;
+            padding: 0.6rem;
+            border: 2px solid #aeb8b0;
+            border-radius: 10px;
+            background: #f4f7f2;
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .escape-lock-step.current {
+            border-color: #c88a2b;
+            background: #fff8e9;
+        }
+
+        .escape-lock-step.open {
+            border-color: #2e6b56;
+            background: #e6f0e9;
+        }
+
+        .escape-riddle {
+            font-size: 1.25rem;
+        }
+
+        .escape-code-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            align-items: end;
+        }
+
+        .escape-code-field {
+            flex: 1 1 15rem;
+        }
+
+        .escape-code-field label {
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 800;
+        }
+
+        .escape-code-field input {
+            width: 100%;
+            min-height: 3.3rem;
+            padding: 0.5rem 0.8rem;
+            border: 2px solid #718478;
+            border-radius: 8px;
+            font: inherit;
+            text-transform: uppercase;
+        }
+
+        .escape-hint {
+            margin: 1rem 0 0;
+            padding: 0.8rem 1rem;
+            border-left: 5px solid #c88a2b;
+            background: #fff8e9;
+            font-weight: 700;
+        }
+
+        .escape-message,
+        .escape-storage-message {
+            min-height: 1.5em;
+            font-weight: 700;
+        }
+
+        .escape-storage-message {
+            color: #704300;
+        }
+
+        .escape-victory {
+            border: 3px solid #2e6b56;
+            text-align: center;
+        }
+
+        .escape-victory h2 {
+            border: 0;
+        }
+
+        .escape-victory p {
+            font-size: 1.25rem;
+        }
+
+        .escape-hidden {
+            display: none !important;
+        }
+
+        .clue-print-output {
+            display: none;
+        }
+
+        @media (max-width: 650px) {
+            .escape-page {
+                padding: 0.8rem;
+            }
+
+            .escape-lock-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .escape-code-form .escape-button {
+                width: 100%;
+            }
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        @media print {
+            html,
+            body {
+                width: 210mm;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #fff !important;
+                color: #000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            body * {
+                visibility: hidden !important;
+            }
+
+            body.printing-clues #clue-print-output,
+            body.printing-clues #clue-print-output * {
+                visibility: visible !important;
+            }
+
+            body.printing-clues #clue-print-output {
+                position: absolute;
+                inset: 0 auto auto 0;
+                display: block;
+                width: 210mm;
+            }
+
+            .clue-print-sheet {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 210mm;
+                height: 297mm;
+                margin: 0;
+                padding: 18mm;
+                page-break-after: always;
+                break-after: page;
+                overflow: hidden;
+                font-family: Arial, sans-serif;
+                text-align: center;
+            }
+
+            .clue-print-sheet:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+
+            .clue-print-card {
+                display: flex;
+                flex: 1;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                padding: 18mm;
+                border: 2px dashed #000;
+            }
+
+            .clue-print-card h1 {
+                color: #000;
+                font-size: 22pt;
+            }
+
+            .clue-print-card p {
+                max-width: 145mm;
+                font-size: 20pt;
+                line-height: 1.4;
+            }
+
+            .clue-qr {
+                width: 48mm;
+                height: 48mm;
+                margin-top: 10mm;
+            }
+
+            .clue-qr canvas,
+            .clue-qr img {
+                width: 48mm !important;
+                height: 48mm !important;
+            }
+
+            .clue-url {
+                max-width: 150mm;
+                margin-top: 5mm;
+                font-size: 9pt;
+                overflow-wrap: anywhere;
+            }
+        }
+    </style>
+</head>
+<body class="escape-page">
+    <main class="escape-shell">
+        <header class="escape-heading">
+            <h1>Fuga dal Museo Liberty</h1>
+            <p>Escape room sull'Art Nouveau · Classe 3ª secondaria di I grado</p>
+        </header>
+
+        <a class="escape-back" href="index.html">← Torna alla lezione</a>
+
+        <section class="escape-panel">
+            <h2>La missione</h2>
+            <p>
+                Il museo sta chiudendo e l'uscita è protetta da quattro lucchetti elettronici.
+                Risolvi gli enigmi sull'Art Nouveau in sequenza per trovare il codice finale e uscire.
+            </p>
+            <div class="escape-actions">
+                <button id="start-game" class="escape-button" type="button">Inizia la missione</button>
+                <button id="print-clues" class="escape-button secondary" type="button">Stampa gli indizi</button>
+                <button id="restart-game" class="escape-button secondary escape-hidden" type="button">Ricomincia</button>
+            </div>
+            <p class="escape-note">I QR code usano l'indirizzo corrente della pagina. Per scansioni da altri dispositivi, aprila prima da un URL raggiungibile dalla classe.</p>
+        </section>
+
+        <section class="escape-panel" aria-label="Stato della missione">
+            <p id="timer" class="escape-timer" aria-label="Tempo trascorso">00:00</p>
+            <p id="progress-label" class="escape-progress-label">Lucchetti aperti: 0 su 4</p>
+            <progress id="lock-progress" class="escape-progress" max="4" value="0" aria-label="Avanzamento dei lucchetti"></progress>
+            <ol id="lock-list" class="escape-lock-list" aria-label="Sequenza dei lucchetti"></ol>
+        </section>
+
+        <section id="game-area" class="escape-panel escape-hidden" aria-live="polite">
+            <h2 id="lock-title"></h2>
+            <p id="riddle" class="escape-riddle"></p>
+            <form id="code-form" class="escape-code-form">
+                <div class="escape-code-field">
+                    <label for="lock-code">Inserisci il codice</label>
+                    <input id="lock-code" type="text" autocomplete="off" autocapitalize="characters" maxlength="24" required>
+                </div>
+                <button class="escape-button" type="submit">Apri il lucchetto</button>
+            </form>
+            <p id="hint" class="escape-hint escape-hidden"></p>
+            <p id="game-message" class="escape-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section id="victory" class="escape-panel escape-victory escape-hidden" aria-live="polite">
+            <h2>Missione compiuta!</h2>
+            <p>Hai aperto tutti i lucchetti e sei uscito dal Museo Liberty.</p>
+            <p>Tempo finale: <strong id="final-time"></strong></p>
+        </section>
+
+        <p id="persistence-message" class="escape-storage-message" role="status" aria-live="polite"></p>
+        <p id="print-message" class="escape-message" role="status" aria-live="polite"></p>
+    </main>
+
+    <section id="clue-print-output" class="clue-print-output" aria-label="Indizi da stampare"></section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="escape.js"></script>
+</body>
+</html>

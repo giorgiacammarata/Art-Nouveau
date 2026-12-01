@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sfida un'altra persona a un quiz a tempo sull'Art Nouveau.">
+    <title>Duello online - Art Nouveau</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="intestazione">
+        <h1>Duello online</h1>
+        <p class="sottotitolo">Dieci domande, una sfida a due!</p>
+    </header>
+
+    <main class="contenitore duello">
+        <p><a href="index.html">← Torna alla home</a></p>
+
+        <section class="scheda intro" id="lobby">
+            <h2>Crea una partita o unisciti</h2>
+            <p>Giocate da due dispositivi diversi, oppure provate il gioco aprendo due schede di questo sito.</p>
+
+            <label for="nome-giocatore">Il tuo nome</label>
+            <input id="nome-giocatore" type="text" maxlength="20" autocomplete="nickname" placeholder="Per esempio: Alex">
+
+            <div class="duello-azioni">
+                <button class="pulsante" id="crea-stanza" type="button">Crea una stanza</button>
+                <form id="modulo-unisciti">
+                    <label for="codice-stanza">Codice della stanza</label>
+                    <input id="codice-stanza" type="text" maxlength="4" autocomplete="off" placeholder="ABCD" aria-describedby="aiuto-codice">
+                    <small id="aiuto-codice">Inserisci il codice di 4 lettere ricevuto dall'altra persona.</small>
+                    <button class="pulsante" type="submit">Entra nella stanza</button>
+                </form>
+            </div>
+            <p id="stato-duello" class="duello-stato" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="scheda duello-partita" id="partita" hidden aria-live="polite"></section>
+
+        <details class="scheda duello-guida">
+            <summary>Come attivare il gioco online con Firebase</summary>
+            <ol>
+                <li>Vai su <a href="https://console.firebase.google.com/" target="_blank" rel="noopener noreferrer">console.firebase.google.com</a>, accedi con il tuo account Google e premi <strong>Crea un progetto</strong>. Scegli un nome e segui i passaggi proposti; per questo quiz puoi lasciare disattivata Google Analytics.</li>
+                <li>Nel progetto, premi l'icona a forma di ingranaggio accanto a <strong>Panoramica del progetto</strong>, poi <strong>Impostazioni progetto</strong>. Nella sezione <strong>Le tue app</strong>, premi l'icona web <strong>&lt;/&gt;</strong>, assegna un nome all'app e registrala. Non serve installare Firebase né configurare Hosting.</li>
+                <li>Firebase mostrerà un oggetto <code>firebaseConfig</code>. Apri <code>firebase-config.js</code> in questa cartella e copia i valori di <code>apiKey</code>, <code>authDomain</code>, <code>projectId</code> e <code>appId</code> nei campi corrispondenti. Lascia le virgolette. Puoi ignorare gli altri valori.</li>
+                <li>Nel menu di Firebase apri <strong>Authentication</strong> &gt; <strong>Inizia</strong> &gt; <strong>Metodo di accesso</strong>, seleziona <strong>Anonimo</strong> e attivalo. Serve a identificare separatamente i due partecipanti senza chiedere loro di creare un account.</li>
+                <li>Apri <strong>Firestore Database</strong> &gt; <strong>Crea database</strong>, scegli la modalità di produzione e una località vicina a te. Dopo la creazione, vai alla scheda <strong>Regole</strong>, sostituisci le regole con quelle qui sotto e premi <strong>Pubblica</strong>. Queste regole consentono solo agli utenti autenticati anonimamente di leggere una stanza e ai suoi partecipanti di aggiornarla.</li>
+                <li>Apri il sito con un server web locale (per esempio l'estensione Live Server di Visual Studio Code), non facendo doppio clic sul file HTML. Ricarica la pagina: ora puoi giocare online da dispositivi diversi. Non pubblicare mai la configurazione con regole che consentono a chiunque di leggere e modificare il database.</li>
+            </ol>
+            <p><strong>Regole Firestore da incollare nella scheda Regole:</strong></p>
+            <pre><code>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /rooms/{roomId} {
+      allow get: if request.auth != null
+        && roomId.matches('^[A-Z]{4}$');
+      allow list: if false;
+      allow create: if request.auth != null
+        && roomId.matches('^[A-Z]{4}$')
+        && request.resource.data.playerUids == [request.auth.uid];
+      allow update: if request.auth != null
+        && roomId.matches('^[A-Z]{4}$')
+        && (
+          request.auth.uid in resource.data.playerUids
+          || (
+            resource.data.playerUids.size() == 1
+            && request.resource.data.playerUids.size() == 2
+            && request.resource.data.playerUids[0] == resource.data.playerUids[0]
+            && request.auth.uid in request.resource.data.playerUids
+          )
+        );
+      allow delete: if false;
+    }
+  }
+}</code></pre>
+            <p>La modalità prova non richiede Firebase: funziona tra schede dello stesso browser e sito, ma non tra dispositivi diversi.</p>
+        </details>
+    </main>
+
+    <script src="parole.js"></script>
+    <script type="module" src="duello.js"></script>
+</body>
+</html>
