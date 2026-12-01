@@ -158,3 +158,121 @@ li {
     border-radius: 8px;
     font-size: 1.2rem;
 }
+
+/* Duello online */
+.duello label,
+.duello input {
+    display: block;
+}
+
+.duello input {
+    width: 100%;
+    max-width: 24rem;
+    padding: 0.7rem;
+    border: 1px solid #718075;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.duello-azioni {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.duello-azioni form {
+    flex: 1 1 16rem;
+}
+
+.duello-stato,
+.duello-feedback {
+    min-height: 1.6em;
+    font-weight: bold;
+}
+
+.duello-errore {
+    color: #a32626;
+}
+
+.duello-partita[hidden] {
+    display: none;
+}
+
+.duello-intestazione-partita {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #e0e6df;
+}
+
+.duello-intestazione-partita p {
+    margin: 0;
+}
+
+.duello-codice {
+    letter-spacing: 0.16em;
+    font-size: 1.4em;
+}
+
+.duello-progresso {
+    color: var(--primario);
+    font-weight: bold;
+}
+
+.duello-emoji {
+    font-size: 4rem;
+    line-height: 1.2;
+}
+
+.duello-risposte {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.7rem;
+}
+
+.duello-risposta {
+    min-height: 3.5rem;
+    padding: 0.7rem 1rem;
+    border: 2px solid var(--primario);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--testo);
+    font: inherit;
+    cursor: pointer;
+}
+
+.duello-risposta:hover,
+.duello-risposta:focus-visible {
+    background: var(--sfondo);
+    outline: 3px solid var(--accento);
+}
+
+.duello-vincitore {
+    font-family: var(--font-titoli);
+    font-size: 1.8rem;
+    color: var(--primario);
+}
+
+.duello-guida summary {
+    color: var(--primario);
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.duello-guida pre {
+    overflow-x: auto;
+    padding: 1rem;
+    border-radius: 8px;
+    background: #f2f4f1;
+    font-size: 0.82rem;
+}
+
+@media (max-width: 600px) {
+    .duello-intestazione-partita {
+        display: block;
+    }
+}
