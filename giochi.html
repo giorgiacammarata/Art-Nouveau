@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Party games - Art Nouveau</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .party-page {
+            --party-primario: #2e6b56;
+            --party-accento: #c88a2b;
+            min-height: 100vh;
+            background: #f4f7f2;
+            padding: 1.5rem;
+        }
+
+        .party-wrap {
+            width: min(1100px, 100%);
+            margin: 0 auto;
+        }
+
+        .party-heading {
+            text-align: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .party-heading p {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .party-panel {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: clamp(1.2rem, 3vw, 2rem);
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .party-panel h2 {
+            color: var(--party-primario);
+            border-bottom: 2px solid var(--party-accento);
+            padding-bottom: 0.35rem;
+        }
+
+        .party-form-grid,
+        .party-team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .party-field label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        .party-field input,
+        .party-field select {
+            width: 100%;
+            min-height: 3.2rem;
+            padding: 0.6rem 0.8rem;
+            border: 2px solid #718478;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .party-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-top: 1.2rem;
+        }
+
+        .party-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 4.2rem;
+            padding: 0.8rem 1.5rem;
+            border: 0;
+            border-radius: 12px;
+            background: var(--party-primario);
+            color: #fff;
+            font: inherit;
+            font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .party-button:hover,
+        .party-button:focus-visible {
+            background: #1d4939;
+        }
+
+        .party-button.secondary {
+            background: #505d54;
+        }
+
+        .party-button.success {
+            background: #176b3a;
+        }
+
+        .party-button.warning {
+            background: #8a4b00;
+        }
+
+        .party-back {
+            display: inline-block;
+            color: var(--party-primario);
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .party-score {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .party-score-card {
+            background: #eef3ee;
+            border: 3px solid transparent;
+            border-radius: 12px;
+            padding: 0.7rem;
+        }
+
+        .party-score-card.active {
+            border-color: var(--party-accento);
+        }
+
+        .party-score-name {
+            font-size: clamp(1.25rem, 2.8vw, 2rem);
+            font-weight: 800;
+        }
+
+        .party-score-points {
+            color: var(--party-primario);
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.1;
+        }
+
+        .party-round-info {
+            text-align: center;
+            font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .party-timer {
+            text-align: center;
+            font-size: clamp(3rem, 9vw, 6rem);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            font-weight: 900;
+            color: var(--party-primario);
+        }
+
+        .party-timer.urgent {
+            color: #a1261c;
+        }
+
+        .party-prompt {
+            text-align: center;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            line-height: 1.15;
+            font-weight: 900;
+            overflow-wrap: anywhere;
+            margin: 1.2rem 0;
+        }
+
+        .party-prompt.hot-seat {
+            font-size: clamp(3.2rem, 11vw, 8rem);
+        }
+
+        .party-forbidden {
+            text-align: center;
+            font-size: clamp(1.3rem, 3vw, 2.2rem);
+            color: #642b18;
+        }
+
+        .party-forbidden span {
+            display: inline-block;
+            margin: 0.2rem 0.4rem;
+            padding: 0.15rem 0.6rem;
+            border: 2px solid #b65c39;
+            border-radius: 8px;
+            font-weight: 800;
+        }
+
+        .party-message {
+            text-align: center;
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+            font-weight: 800;
+        }
+
+        .party-hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 650px) {
+            .party-page {
+                padding: 0.8rem;
+            }
+
+            .party-form-grid,
+            .party-team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .party-button {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+<body class="party-page">
+    <main class="party-wrap">
+        <header class="party-heading">
+            <h1>Party games</h1>
+            <p>Ripassiamo l'Art Nouveau giocando!</p>
+        </header>
+
+        <a class="party-back" href="Index.html">← Torna alla lezione</a>
+
+        <section id="setup" class="party-panel">
+            <h2>Preparate la partita</h2>
+            <div class="party-form-grid">
+                <div class="party-field">
+                    <label for="game-mode">Gioco</label>
+                    <select id="game-mode">
+                        <option value="taboo">Taboo</option>
+                        <option value="mimo">Mimo</option>
+                        <option value="hotSeat">Hot seat</option>
+                    </select>
+                </div>
+                <div class="party-field">
+                    <label for="round-seconds">Durata del turno (secondi)</label>
+                    <input id="round-seconds" type="number" min="10" max="600" value="60">
+                </div>
+                <div class="party-field">
+                    <label for="team-one">Nome squadra 1</label>
+                    <input id="team-one" type="text" maxlength="24" value="Squadra 1">
+                </div>
+                <div class="party-field">
+                    <label for="team-two">Nome squadra 2</label>
+                    <input id="team-two" type="text" maxlength="24" value="Squadra 2">
+                </div>
+            </div>
+            <div class="party-actions">
+                <button id="start-game" class="party-button" type="button">Inizia la partita</button>
+            </div>
+        </section>
+
+        <section id="game" class="party-hidden">
+            <div class="party-panel">
+                <div id="scoreboard" class="party-score"></div>
+                <p id="round-info" class="party-round-info"></p>
+                <div id="timer" class="party-timer" aria-live="polite">60</div>
+            </div>
+
+            <div class="party-panel">
+                <p id="game-label" class="party-round-info"></p>
+                <div id="prompt" class="party-prompt" aria-live="polite"></div>
+                <div id="forbidden-wrap" class="party-forbidden party-hidden">
+                    Parole vietate: <span id="forbidden"></span>
+                </div>
+                <div id="turn-ended" class="party-hidden">
+                    <p class="party-message">Tempo scaduto! Passate la LIM all'altra squadra.</p>
+                    <div class="party-actions">
+                        <button id="next-team" class="party-button" type="button">Inizia il turno successivo</button>
+                    </div>
+                </div>
+                <div id="play-actions" class="party-actions">
+                    <button id="guessed" class="party-button success" type="button">Indovinata</button>
+                    <button id="pass" class="party-button warning" type="button">Passo</button>
+                </div>
+            </div>
+
+            <div class="party-actions">
+                <button id="finish-game" class="party-button secondary" type="button">Termina partita</button>
+            </div>
+        </section>
+
+        <section id="final-screen" class="party-panel party-hidden" aria-live="polite">
+            <h2>Partita conclusa!</h2>
+            <p id="winner" class="party-message"></p>
+            <div id="final-score" class="party-team-grid"></div>
+            <div class="party-actions">
+                <button id="new-game" class="party-button" type="button">Nuova partita</button>
+                <a class="party-button secondary" href="Index.html">Torna alla lezione</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="parole.js"></script>
+    <script src="giochi.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+const paroleGiochi = {
+    taboo: [
+        { parola: "Art Nouveau", vietate: ["stile", "arte", "nuovo"] },
+        { parola: "Stile Liberty", vietate: ["Italia", "floreale", "Art Nouveau"] },
+        { parola: "Belle Époque", vietate: ["periodo", "pace", "Ottocento"] },
+        { parola: "linea a colpo di frusta", vietate: ["curva", "sinuosa", "decorazione"] },
+        { parola: "Hector Guimard", vietate: ["architetto", "metropolitana", "Parigi"] },
+        { parola: "Antoni Gaudí", vietate: ["Barcellona", "Casa Batlló", "architetto"] },
+        { parola: "Casa Batlló", vietate: ["Gaudí", "Barcellona", "casa"] },
+        { parola: "Parc Güell", vietate: ["Gaudí", "Barcellona", "mosaico"] },
+        { parola: "Alphonse Mucha", vietate: ["manifesto", "capelli", "fiori"] },
+        { parola: "Gustav Klimt", vietate: ["oro", "Il Bacio", "pittore"] },
+        { parola: "ferro battuto", vietate: ["metallo", "curve", "materiale"] },
+        { parola: "vetrata", vietate: ["vetro", "colori", "finestra"] },
+        { parola: "libellula", vietate: ["insetto", "ali", "natura"] },
+        { parola: "pavone", vietate: ["uccello", "coda", "piume"] },
+        { parola: "Jugendstil", vietate: ["Germania", "stile", "Art Nouveau"] }
+    ],
+    mimo: [
+        "Disegnare una linea sinuosa nell'aria",
+        "Aprire un cancello in ferro battuto",
+        "Dipingersi un grande manifesto",
+        "Ammirare una vetrata colorata",
+        "Posare come una figura di un manifesto di Mucha",
+        "Costruire una casa con forme ondulate",
+        "Camminare sotto gli ingressi della metro di Parigi",
+        "Osservare un pavone che apre la coda",
+        "Seguire una pianta rampicante che cresce",
+        "Raccogliere un giglio in un giardino",
+        "Creare un mosaico colorato",
+        "Guardare il proprio riflesso in uno specchio dorato",
+        "Scolpire una libellula nel metallo",
+        "Dipingere un quadro usando la foglia d'oro",
+        "Passeggiare per la città durante la Belle Époque"
+    ],
+    hotSeat: [
+        "Art Nouveau",
+        "Stile Liberty",
+        "Belle Époque",
+        "linea a colpo di frusta",
+        "Hector Guimard",
+        "Antoni Gaudí",
+        "Casa Batlló",
+        "Parc Güell",
+        "Alphonse Mucha",
+        "Gustav Klimt",
+        "ferro battuto",
+        "vetrata",
+        "libellula",
+        "pavone",
+        "Jugendstil"
+    ]
+};
