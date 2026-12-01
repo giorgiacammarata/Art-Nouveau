@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Art Nouveau - Lezione di Arte</title>
+    <!-- Collegamento al foglio di stile esterno -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Intestazione principale della pagina -->
+    <header class="intestazione">
+        <h1>L'Art Nouveau</h1>
+        <p class="sottotitolo">La bellezza della natura nella vita di tutti i giorni (1890 - 1910)</p>
+    </header>
+
+    <main class="contenitore">
+
+        <!-- Introduzione breve -->
+        <section class="scheda intro">
+            <h2>Che cos'è l'Art Nouveau?</h2>
+            <p>
+                Alla fine dell'Ottocento, l'Europa vive la <strong>Belle Époque</strong>, un periodo di pace e progresso. 
+                Gli artisti vogliono creare uno stile nuovo, moderno e diverso dal passato. 
+                Nasce così l'<strong>Art Nouveau</strong> ("Arte Nuova").
+            </p>
+            <p>
+                In Italia questo stile si chiama <strong>Stile Liberty</strong> o <strong>Stile Floreale</strong>. 
+                In Spagna è noto come <em>Modernismo</em> e in Germania come <em>Jugendstil</em>.
+            </p>
+            <a class="pulsante" href="giochi.html">Giochi alla LIM: Party games</a>
+        </section>
+
+        <!-- Sezione 1: Le caratteristiche -->
+        <section class="scheda">
+            <h2>1. La natura come modello</h2>
+            <p>
+                L'Art Nouveau rifiuta gli angoli retti e le linee rigide delle fabbriche industriali. 
+                Gli artisti osservano la natura e copiano le sue forme morbide.
+            </p>
+            <ul>
+                <li><strong>Linee curve:</strong> si usa la linea a "colpo di frusta", sinuosa ed elegante.</li>
+                <li><strong>Soggetti naturali:</strong> fiori (gigli, iris), piante rampicanti, libellule e pavoni.</li>
+                <li><strong>Materiali moderni:</strong> si uniscono ferro battuto, vetro colorato e ceramica.</li>
+            </ul>
+        </section>
+
+        <!-- Sezione 2: Architettura e oggetti -->
+        <section class="scheda">
+            <h2>2. Un'arte per tutta la città</h2>
+            <p>
+                Secondo questo movimento, l'arte non deve stare chiusa nei musei. 
+                Anche gli oggetti quotidiani devono essere belli.
+            </p>
+            <p>
+                <strong>Esempi famosi:</strong>
+            </p>
+            <ul>
+                <li><strong>Hector Guimard:</strong> disegna gli ingressi della metropolitana di Parigi in ferro e vetro, che sembrano steli di piante.</li>
+                <li><strong>Antoni Gaudí:</strong> a Barcellona progetta <em>Casa Batlló</em> e il <em>Parc Güell</em>, con tetti ondulati e mosaici colorati.</li>
+            </ul>
+        </section>
+
+        <!-- Sezione 3: Pittura e grafica -->
+        <section class="scheda">
+            <h2>3. Pittura e manifesti pubblicitari</h2>
+            <p>
+                Con la nascita dei grandi negozi, si diffondono i manifesti pubblicitari colorati. 
+                In pittura si usa spesso l'oro e la decorazione piatta.
+            </p>
+            <ul>
+                <li><strong>Alphonse Mucha:</strong> famoso per i suoi manifesti con figure femminili dai lunghi capelli intrecciati a fiori.</li>
+                <li><strong>Gustav Klimt:</strong> artista austriaco celebre per il suo "Periodo d'Oro", come nel famoso dipinto <em>Il Bacio</em>.</li>
+            </ul>
+        </section>
+
+        <!-- Esercizio con soluzione a scomparsa -->
+        <section class="scheda esercizio">
+            <h2>Esercizio di osservazione</h2>
+            <p>
+                <strong>Domanda:</strong> Osserva un ingresso della metropolitana di Parigi di Hector Guimard. 
+                Quali due elementi naturali ricordano le sue forme in ferro verde e lampade arancioni? 
+                E perché l'artista ha scelto proprio il ferro?
+            </p>
+            
+            <!-- Pulsante per mostrare/nascondere la soluzione -->
+            <button id="btn-soluzione" class="pulsante" onclick="mostraSoluzione()">
+                Mostra la soluzione
+            </button>
+
+            <!-- Contenitore nascosto della soluzione -->
+            <div id="box-soluzione" class="soluzione-nascosta">
+                <p>
+                    <strong>Soluzione:</strong> Le strutture ricordano <strong>steli di piante e boccioli di fiori</strong> (o insetti). 
+                    Guimard ha scelto il <strong>ferro</strong> perché è un materiale moderno, resistente e facile da piegare in linee curve grazie alla fusione.
+                </p>
+            </div>
+        </section>
+
+        <!-- Quiz a scelta multipla -->
+        <section class="scheda quiz">
+            <h2>Mettiti alla prova: Quiz!</h2>
+            <p>Rispondi alle 4 domande e controlla il tuo punteggio.</p>
+
+            <form id="form-quiz">
+                <!-- Domanda 1 -->
+                <div class="domanda-quiz">
+                    <p><strong>1. Come si chiama l'Art Nouveau in Italia?</strong></p>
+                    <label><input type="radio" name="q1" value="a"> Stile Barocco</label><br>
+                    <label><input type="radio" name="q1" value="b"> Stile Liberty</label><br>
+                    <label><input type="radio" name="q1" value="c"> Stile Futurista</label>
+                </div>
+
+                <!-- Domanda 2 -->
+                <div class="domanda-quiz">
+                    <p><strong>2. Qual è la linea tipica dell'Art Nouveau?</strong></p>
+                    <label><input type="radio" name="q2" value="a"> La linea curva e ondulata</label><br>
+                    <label><input type="radio" name="q2" value="b"> La linea spezzata ad angolo retto</label><br>
+                    <label><input type="radio" name="q2" value="c"> La linea tratteggiata</label>
+                </div>
+
+                <!-- Domanda 3 -->
+                <div class="domanda-quiz">
+                    <p><strong>3. Chi ha progettato Casa Batlló a Barcellona?</strong></p>
+                    <label><input type="radio" name="q3" value="a"> Gustav Klimt</label><br>
+                    <label><input type="radio" name="q3" value="b"> Alphonse Mucha</label><br>
+                    <label><input type="radio" name="q3" value="c"> Antoni Gaudí</label>
+                </div>
+
+                <!-- Domanda 4 -->
+                <div class="domanda-quiz">
+                    <p><strong>4. Quale pittore è famoso per l'uso della foglia d'oro nei suoi quadri?</strong></p>
+                    <label><input type="radio" name="q4" value="a"> Gustav Klimt</label><br>
+                    <label><input type="radio" name="q4" value="b"> Hector Guimard</label><br>
+                    <label><input type="radio" name="q4" value="c"> Vincent van Gogh</label>
+                </div>
+
+                <button type="button" class="pulsante" onclick="calcolaPunteggio()">
+                    Verifica risposte
+                </button>
+            </form>
+
+            <!-- Area dove apparirà il risultato del quiz -->
+            <div id="risultato-quiz" class="risultato"></div>
+        </section>
+
+    </main>
+
+    <!-- Collegamento al file con le parole chiave per i giochi futuri -->
+    <script src="parole.js"></script>
+
+    <!-- Script per gestire l'esercizio e il quiz -->
+    <script>
+        // Funzione per mostrare o nascondere la soluzione dell'esercizio
+        function mostraSoluzione() {
+            const box = document.getElementById("box-soluzione");
+            const bottone = document.getElementById("btn-soluzione");
+
+            if (box.style.display === "block") {
+                box.style.display = "none";
+                bottone.textContent = "Mostra la soluzione";
+            } else {
+                box.style.display = "block";
+                bottone.textContent = "Nascondi la soluzione";
+            }
+        }
+
+        // Funzione per controllare le risposte del quiz e calcolare il voto
+        function calcolaPunteggio() {
+            // Risposte corrette
+            const risposteEsatte = {
+                q1: "b",
+                q2: "a",
+                q3: "c",
+                q4: "a"
+            };
+
+            let punteggio = 0;
+            const totaleDomande = 4;
+            const form = document.getElementById("form-quiz");
+
+            // Controlla ogni domanda
+            for (let domanda in risposteEsatte) {
+                const scelta = form.elements[domanda].value;
+                if (scelta === risposteEsatte[domanda]) {
+                    punteggio++;
+                }
+            }
+
+            // Mostra il risultato a schermo
+            const boxRisultato = document.getElementById("risultato-quiz");
+            boxRisultato.style.display = "block";
+            
+            if (punteggio === totaleDomande) {
+                boxRisultato.innerHTML = `Ottimo lavoro! Hai fatto <strong>${punteggio} su ${totaleDomande}</strong>!`;
+            } else if (punteggio >= 2) {
+                boxRisultato.innerHTML = `Buon risultato! Hai fatto <strong>${punteggio} su ${totaleDomande}</strong>. Rileggi la scheda per arrivare al massimo!`;
+            } else {
+                boxRisultato.innerHTML = `Hai fatto <strong>${punteggio} su ${totaleDomande}</strong>. Rileggi con calma le spiegazioni e riprova!`;
+            }
+        }
+    </script>
+
+</body>
+</html>
